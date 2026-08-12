@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"  xmlns="http://www.w3.org/1999/xhml"  xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Application Web des employés</title>
+    </head>
+    <body>
+        <h2 class="h2">Liste des employés</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th:if="${employees.empty}">
+                    <td colspan="3">Aucun employé trouvé en base de données</td>
+                </tr>
+                <tr th:each="employee : ${employees}">
+                    <td><span th:text="${employee.firstName}"> Prénom </span></td>
+                    <td><span th:text="${employee.lastName}"> Nom </span></td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>
