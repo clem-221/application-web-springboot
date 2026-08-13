@@ -17,7 +17,6 @@ import lombok.extern.slf4j.Slf4j;
 public class EmployeeProxy {
     
     private final CustomProperties customProperties;
-
     public EmployeeProxy(CustomProperties customProperties) {
         this.customProperties = customProperties;
     }
@@ -27,7 +26,7 @@ public class EmployeeProxy {
      * @param id l'ID de l'employé
      * @return l'employé correspondant à l'ID
      */
-    public Employee getEmployee(final int id) {
+    public Employee getEmployee(final Long id) {
         String baseApiUrl = customProperties.getApiUrl(); // Récupère l'URL de base de l'API à partir des propriétés personnalisées
         String getEmployeeUrl = baseApiUrl + "/employees/" + id; // Construit l'URL complète pour obtenir un employé par son ID
 
@@ -116,11 +115,11 @@ public class EmployeeProxy {
 
     /**
      * Supprimer un employé existant
-     * @param employeeId l'ID de l'employé à supprimer
+     * @param id l'ID de l'employé à supprimer
      */
-    public void deleteEmployee(Integer employeeId) {
+    public void deleteEmployee(Long id) {
         String baseApiUrl = customProperties.getApiUrl(); 
-        String deleteEmployeeUrl = baseApiUrl + "/employees/" + employeeId; 
+        String deleteEmployeeUrl = baseApiUrl + "/employees/" + id; 
 
         RestTemplate restTemplate = new RestTemplate(); 
         ResponseEntity<Void> response = restTemplate.exchange( // Effectue la requête HTTP DELETE pour supprimer un employé existant

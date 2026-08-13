@@ -12,23 +12,40 @@ import lombok.Data;
 public class EmployeeService {
     
     private final EmployeeProxy employeeProxy;
-
     public EmployeeService(EmployeeProxy employeeProxy) {
         this.employeeProxy = employeeProxy;
     }
 
-    public Employee getEmployeeById(final int id) {
+    /**
+     * Récupère un employé par son ID
+     * @param id
+     * @return
+     */
+    public Employee getEmployeeById(final Long id) {
         return employeeProxy.getEmployee(id);
     }
 
+    /**
+     * Récupère tous les employés
+     * @return
+     */
     public Iterable<Employee> getAllEmployees() {
         return employeeProxy.getEmployees();
     }
 
-    public void deleteEmployee(int id) {
+    /**
+     * Supprime un employé par son ID
+     * @param id
+     */
+    public void deleteEmployee(Long id) {
         employeeProxy.deleteEmployee(id);
     }
 
+    /**
+     * Enregistre un employé (création ou mise à jour)
+     * @param employee
+     * @return
+     */
     public Employee saveEmployee(Employee employee) {
         Employee savedEmployee;
         

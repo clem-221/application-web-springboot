@@ -15,13 +15,26 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <th:if="${employees.empty}">
+                <!-- Affichage d'un message si la liste est vide -->
+                <tr th:if="${listEmployees.empty}"> 
                     <td colspan="3">Aucun employé trouvé en base de données</td>
                 </tr>
-                <tr th:each="employee : ${employees}">
+                <!-- Affichage de la liste des employés -->
+                <tr th:each="employee : ${listEmployees}">
                     <td><span th:text="${employee.firstName}"> Prénom </span></td>
                     <td><span th:text="${employee.lastName}"> Nom </span></td>
+                    <!-- Lien pour supprimer un employé -->
+                    <td><a th:href="@{/deleteEmployee/{id}(id=${employee.id})}"> Supprimer </a></td> 
+                </tr>
+                <tr>
+                    <!-- Formulaire pour créer un nouvel employé -->
+                    <form method="post" th:action="@{/saveEmployee}" th:object="${employee}" > <!-- th:object="${employee}" permet de lier le formulaire à l'objet employee -->
+                        <input type="text" th:field="*{firstName}" placeholder="Prénom"/> <!-- th:field="*{firstName}" permet de lier le champ du formulaire à l'attribut firstName de l'objet employee -->
+                        <input type="text" th:field="*{lastName}" placeholder="Nom"/>
+                        <input type="text" th:field="*{email}" placeholder="Email"/>
+                        <input type="password" th:field="*{password}" placeholder="Mot de passe"/>
+                        <button type="submit"> Créer</button>
+                    </form>
                 </tr>
             </tbody>
         </table>
