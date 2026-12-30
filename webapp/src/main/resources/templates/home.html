@@ -29,10 +29,10 @@
                 <tr>
                     <!-- Formulaire pour créer un nouvel employé -->
                     <form method="post" th:action="@{/saveEmployee}" th:object="${employee}" > <!-- th:object="${employee}" permet de lier le formulaire à l'objet employee -->
-                        <input type="text" th:field="*{firstName}" placeholder="Prénom"/> <!-- th:field="*{firstName}" permet de lier le champ du formulaire à l'attribut firstName de l'objet employee -->
-                        <input type="text" th:field="*{lastName}" placeholder="Nom"/>
-                        <input type="text" th:field="*{email}" placeholder="Email"/>
-                        <input type="password" th:field="*{password}" placeholder="Mot de passe"/>
+                        <input type="text" th:field="*{firstName}" placeholder="Prénom" maxlength="250" required/> <!-- th:field="*{firstName}" permet de lier le champ du formulaire à l'attribut firstName de l'objet employee -->
+                        <input type="text" th:field="*{lastName}" placeholder="Nom" maxlength="250" required/>
+                        <input type="email" th:field="*{email}" placeholder="Email" maxlength="250" required/>
+                        <input type="password" th:field="*{password}" placeholder="Mot de passe" minlength="12" maxlength="128" required/>
                         <button type="submit"> Créer</button>
                     </form>
                 </tr>
